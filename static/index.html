@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Machine Health Monitoring</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ✅ Load CSS from static folder -->
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">⚙️ Health Monitor</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#landing">Home</a>
+      <a href="#train">Train</a>
+      <a href="#test">Test</a>
+      <a href="#status">Server</a>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Landing Section -->
+  <section class="landing" id="landing">
+    <h1>Machine Health Monitoring</h1>
+    <p>Upload vibration data, train models, and monitor machine health in real-time.</p>
+  </section>
+
+  <!-- Main Content -->
+  <div class="container">
+
+    <!-- Server Status -->
+    <div class="card" id="status">
+      <h2>📡 Server Status</h2>
+      <button onclick="checkServer()">Check Server</button>
+      <div class="result" id="serverStatus"></div>
+    </div>
+
+    <!-- Train Model -->
+    <div class="card" id="train">
+      <h2>📂 Train Model</h2>
+
+      <label for="trainFile">Select training ZIP file:</label>
+      <input type="file" id="trainFile" title="Upload a ZIP file with healthy machine data" />
+
+      <label for="trainMotorId">Motor ID:</label>
+      <input type="text" id="trainMotorId" placeholder="Motor ID (default: motor_default)" />
+
+      <button onclick="trainModel()">Upload & Train</button>
+      <div class="result" id="trainResult"></div>
+    </div>
+
+    <!-- Test Machine -->
+    <div class="card" id="test">
+      <h2>🔍 Test Machine Signal</h2>
+
+      <label for="testFile">Select test .mat file:</label>
+      <input type="file" id="testFile" title="Upload a .mat vibration file for testing" />
+
+      <label for="testMotorId">Motor ID:</label>
+      <input type="text" id="testMotorId" placeholder="Motor ID (default: motor_default)" />
+
+      <button onclick="testSignal()">Upload & Test</button>
+      <div class="result" id="result"></div>
+    </div>
+
+  </div>
+
+  <!-- ✅ Load JS from static folder -->
+  <script src="/static/script.js"></script>
+</body>
+</html>
